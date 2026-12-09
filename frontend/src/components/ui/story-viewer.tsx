@@ -283,7 +283,7 @@ const StoryViewer = ({
 						{currentStory.image && (
 							<Image
 								src={currentStory.image}
-								alt="Story"
+								alt={`Story by ${currentStory.author.username}`}
 								fill
 								className="object-contain"
 								priority
