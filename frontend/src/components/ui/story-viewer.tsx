@@ -30,11 +30,13 @@ const StoryViewer = ({
 	const [isPaused, setIsPaused] = useState(false)
 	const [progress, setProgress] = useState(0)
 	const [showControls, setShowControls] = useState(true)
+	const [replyMessage, setReplyMessage] = useState("")
+	const [isReplyInputFocused, setIsReplyInputFocused] = useState(false)
 	const progressIntervalRef = useRef<NodeJS.Timeout | null>(null)
 	const viewedStoriesRef = useRef<Set<string>>(new Set())
 	const currentUsername = useUserStore((state) => state.username)
 
-	const STORY_DURATION = 5000 // 5 seconds per story
+	const STORY_DURATION = 10000 // 10 seconds per story (increased from 5 for accessibility)
 
 	// Get current user's stories
 	const currentUserId = userIds[currentUserIndex]
@@ -74,7 +76,7 @@ const StoryViewer = ({
 	}, [currentStoryIndex, currentUserIndex, stories, userIds])
 
 	const startProgress = useCallback(() => {
-		if (isPaused) return
+		if (isPaused || isReplyInputFocused) return
 
 		progressIntervalRef.current = setInterval(() => {
 			setProgress((prev) => {
@@ -86,7 +88,7 @@ const StoryViewer = ({
 				return newProgress
 			})
 		}, 50)
-	}, [isPaused, nextStory])
+	}, [isPaused, isReplyInputFocused, nextStory])
 
 	const stopProgress = useCallback(() => {
 		if (progressIntervalRef.current) {
@@ -96,14 +98,14 @@ const StoryViewer = ({
 	}, [])
 
 	useEffect(() => {
-		if (!isPaused) {
+		if (!isPaused && !isReplyInputFocused) {
 			startProgress()
 		} else {
 			stopProgress()
 		}
 
 		return () => stopProgress()
-	}, [isPaused, currentStory, startProgress, stopProgress])
+	}, [isPaused, isReplyInputFocused, currentStory, startProgress, stopProgress])
 
 	useEffect(() => {
 		// Mark story as viewed (only once per story)
@@ -149,9 +151,12 @@ const StoryViewer = ({
 		if (hideControlsTimeout.current) {
 			clearTimeout(hideControlsTimeout.current)
 		}
-		hideControlsTimeout.current = setTimeout(() => {
-			setShowControls(false)
-		}, 3000)
+		// Don't auto-hide controls if input is focused
+		if (!isReplyInputFocused) {
+			hideControlsTimeout.current = setTimeout(() => {
+				setShowControls(false)
+			}, 8000) // Increased from 3 seconds to 8 seconds for accessibility
+		}
 	}
 
 	useEffect(() => {
@@ -161,7 +166,7 @@ const StoryViewer = ({
 				clearTimeout(hideControlsTimeout.current)
 			}
 		}
-	}, [currentStory])
+	}, [currentStory, isReplyInputFocused])
 
 	if (!currentStory) {
 		return null
@@ -242,20 +247,28 @@ const StoryViewer = ({
 									<div className="flex items-center gap-3">
 										<button
 											onClick={handlePauseToggle}
-											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+											aria-label={isPaused ? "Play story" : "Pause story"}
+											title={isPaused ? "Play story" : "Pause story"}
 										>
 											{isPaused ? <Play size={20} /> : <Pause size={20} />}
 										</button>
 
 										{currentStory.author.username === currentUsername && (
-											<button className="text-white p-1 hover:bg-white/20 rounded-full transition-colors">
+											<button
+												className="text-white p-1 hover:bg-white/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+												aria-label="More options"
+												title="More options"
+											>
 												<MoreHorizontal size={20} />
 											</button>
 										)}
 
 										<button
 											onClick={onClose}
-											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+											aria-label="Close story"
+											title="Close story"
 										>
 											<X size={20} />
 										</button>
@@ -307,15 +320,33 @@ const StoryViewer = ({
 								className="absolute bottom-0 left-0 right-0 p-4"
 							>
 								<div className="flex items-center gap-3">
+									<label htmlFor="story-reply-input" className="sr-only">
+										Send a message to {currentStory.author.username}
+									</label>
 									<input
+										id="story-reply-input"
 										type="text"
 										placeholder="Send message"
-										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50"
+										value={replyMessage}
+										onChange={(e) => setReplyMessage(e.target.value)}
+										onFocus={() => setIsReplyInputFocused(true)}
+										onBlur={() => setIsReplyInputFocused(false)}
+										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50 focus:ring-2 focus:ring-blue-500"
+										aria-label={`Send a message to ${currentStory.author.username}`}
 									/>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+										aria-label="Like this story"
+										title="Like this story"
+									>
 										<Heart size={20} />
 									</button>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+										aria-label="Send message"
+										title="Send message"
+										disabled={!replyMessage.trim()}
+									>
 										<Send size={20} />
 									</button>
 								</div>
