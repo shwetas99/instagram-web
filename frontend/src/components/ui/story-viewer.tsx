@@ -33,6 +33,7 @@ const StoryViewer = ({
 	const progressIntervalRef = useRef<NodeJS.Timeout | null>(null)
 	const viewedStoriesRef = useRef<Set<string>>(new Set())
 	const currentUsername = useUserStore((state) => state.username)
+	const replyInputRef = useRef<HTMLInputElement>(null)
 
 	const STORY_DURATION = 5000 // 5 seconds per story
 
@@ -132,6 +133,9 @@ const StoryViewer = ({
 			} else if (e.key === " ") {
 				e.preventDefault()
 				handlePauseToggle()
+			} else if (e.key === "Tab" || e.key === "Enter") {
+				// Show controls on Tab or Enter for keyboard navigation
+				showControlsTemporarily()
 			}
 		},
 		[previousStory, nextStory, onClose]
@@ -243,12 +247,18 @@ const StoryViewer = ({
 										<button
 											onClick={handlePauseToggle}
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											aria-label={isPaused ? "Play story" : "Pause story"}
+											title={isPaused ? "Play story" : "Pause story"}
 										>
 											{isPaused ? <Play size={20} /> : <Pause size={20} />}
 										</button>
 
 										{currentStory.author.username === currentUsername && (
-											<button className="text-white p-1 hover:bg-white/20 rounded-full transition-colors">
+											<button
+												className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+												aria-label="More options"
+												title="More options"
+											>
 												<MoreHorizontal size={20} />
 											</button>
 										)}
@@ -256,6 +266,8 @@ const StoryViewer = ({
 										<button
 											onClick={onClose}
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											aria-label="Close story"
+											title="Close story"
 										>
 											<X size={20} />
 										</button>
@@ -307,15 +319,29 @@ const StoryViewer = ({
 								className="absolute bottom-0 left-0 right-0 p-4"
 							>
 								<div className="flex items-center gap-3">
+									<label htmlFor="story-reply-input" className="sr-only">
+										Reply to story
+									</label>
 									<input
+										id="story-reply-input"
+										ref={replyInputRef}
 										type="text"
 										placeholder="Send message"
 										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50"
+										aria-label="Reply to story"
 									/>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+										aria-label="Like this story"
+										title="Like this story"
+									>
 										<Heart size={20} />
 									</button>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+										aria-label="Send reply"
+										title="Send reply"
+									>
 										<Send size={20} />
 									</button>
 								</div>

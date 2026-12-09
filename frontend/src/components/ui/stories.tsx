@@ -142,10 +142,11 @@ const Stories = () => {
 
 						{/* Other stories */}
 						{visibleStories.map((storyGroup) => (
-							<div
+							<button
 								key={storyGroup.userId}
-								className="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer"
+								className="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition-opacity"
 								onClick={() => handleStoryClick(storyGroup.userId)}
+								aria-label={`View ${storyGroup.user.username}'s story`}
 							>
 								<div
 									className={`p-0.5 rounded-full ${
@@ -171,7 +172,7 @@ const Stories = () => {
 								<span className="text-xs text-gray-600 max-w-[60px] truncate">
 									{storyGroup.user.username}
 								</span>
-							</div>
+							</button>
 						))}
 					</div>
 				</div>
