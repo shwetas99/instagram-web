@@ -109,7 +109,7 @@ const CreatePostDialog = () => {
 						<div className="flex justify-center">
 							<img
 								src={preview}
-								alt="Preview"
+								alt="Post image preview"
 								className="max-w-full h-48 object-cover rounded-md"
 							/>
 						</div>

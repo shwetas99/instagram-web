@@ -179,7 +179,7 @@ const EditProfileDialog = ({
 										currentProfile.image ||
 										"/default-avatar.svg"
 									}
-									alt="Profile"
+									alt={`${currentProfile.username}'s profile picture`}
 									width={128}
 									height={128}
 									className="w-full h-full object-cover"
