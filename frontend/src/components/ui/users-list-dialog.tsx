@@ -154,7 +154,7 @@ const UserItem = ({ user, currentUsername }: UserItemProps) => {
 	} = useFollowUser(user.username, user.isFollowing || false, 0)
 
 	return (
-		<div className="flex items-center gap-3 p-2 hover:bg-gray-50 transition-colors cursor-pointer">
+		<div className="flex items-center gap-3 p-2 hover:bg-gray-50 transition-colors">
 			<div className="flex-shrink-0">
 				<Image
 					src={user.image || "/default-avatar.svg"}
@@ -169,8 +169,8 @@ const UserItem = ({ user, currentUsername }: UserItemProps) => {
 				/>
 			</div>
 
-			<div
-				className="flex-1 min-w-0"
+			<button
+				className="flex-1 min-w-0 text-left cursor-pointer bg-transparent border-0 p-0"
 				onClick={() => {
 					window.location.href = `/${user.username}`
 				}}
@@ -186,7 +186,7 @@ const UserItem = ({ user, currentUsername }: UserItemProps) => {
 				{user.full_name && (
 					<p className="text-gray-500 text-xs truncate">{user.full_name}</p>
 				)}
-			</div>
+			</button>
 
 			{!isOwnProfile && (
 				<Button

@@ -128,14 +128,15 @@ export function LoginForm({
 									<>
 										<div className="flex justify-between items-center">
 											<Label htmlFor="email">Email</Label>
-											<span
-												className="text-sm hover:underline cursor-pointer"
+											<button
+												type="button"
+												className="text-sm hover:underline cursor-pointer bg-transparent border-0 p-0"
 												onClick={() => {
 													setSelectedEmail(false)
 												}}
 											>
 												Login with username
-											</span>
+											</button>
 										</div>
 										<Input
 											id="email"
@@ -153,14 +154,15 @@ export function LoginForm({
 									<>
 										<div className="flex justify-between items-center">
 											<Label htmlFor="username">Username</Label>
-											<span
-												className="text-sm hover:underline cursor-pointer"
+											<button
+												type="button"
+												className="text-sm hover:underline cursor-pointer bg-transparent border-0 p-0"
 												onClick={() => {
 													setSelectedEmail(true)
 												}}
 											>
 												Login with email
-											</span>
+											</button>
 										</div>
 										<Input
 											id="username"
