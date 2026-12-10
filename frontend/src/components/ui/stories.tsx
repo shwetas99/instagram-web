@@ -97,6 +97,7 @@ const Stories = () => {
 						<button
 							onClick={scrollLeft}
 							className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1 shadow-md hover:shadow-lg transition-shadow"
+							aria-label="Previous stories"
 						>
 							<ChevronLeft size={20} />
 						</button>
@@ -107,6 +108,7 @@ const Stories = () => {
 						<button
 							onClick={scrollRight}
 							className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1 shadow-md hover:shadow-lg transition-shadow"
+							aria-label="Next stories"
 						>
 							<ChevronRight size={20} />
 						</button>
