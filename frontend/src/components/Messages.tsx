@@ -189,7 +189,7 @@ const MessagesComponent = () => {
 	return (
 		<div className="flex flex-1">
 			<div className="w-1/3 border-r overflow-y-auto">
-				<h1 className="border-b p-4 text-center text-2xl font-semibold">
+				<h1 className="border-b p-4 text-center text-3xl font-semibold">
 					Chats
 				</h1>
 				{conversations.existingChats &&
