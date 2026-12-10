@@ -214,7 +214,15 @@ const MessagesComponent = () => {
 									}}
 								/>
 								{onlineUsers.includes(chat.members[0]._id) && (
-									<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+									<span 
+										className="absolute bottom-0 right-0 w-3 h-3 bg-green-600 border-2 border-white rounded-full"
+										aria-label="Online"
+										role="img"
+									>
+										<span className="absolute inset-0 flex items-center justify-center">
+											<span className="w-1 h-1 bg-white rounded-full"></span>
+										</span>
+									</span>
 								)}
 							</div>
 							<div className="flex flex-col w-full">
@@ -288,7 +296,15 @@ const MessagesComponent = () => {
 									}}
 								/>
 								{onlineUsers.includes(user._id) && (
-									<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+									<span 
+										className="absolute bottom-0 right-0 w-3 h-3 bg-green-600 border-2 border-white rounded-full"
+										aria-label="Online"
+										role="img"
+									>
+										<span className="absolute inset-0 flex items-center justify-center">
+											<span className="w-1 h-1 bg-white rounded-full"></span>
+										</span>
+									</span>
 								)}
 							</div>
 							<div className="flex flex-col">
