@@ -34,14 +34,14 @@ const SuggestedAccountItem = ({ account }: SuggestedAccountItemProps) => {
 
 			{/* User Info */}
 			<div className="flex-1 min-w-0">
-				<button className="block text-left w-full">
+				<button 
+					className="block text-left w-full"
+					onClick={() => {
+						window.location.href = `/${account.username}`
+					}}
+				>
 					<div className="flex items-center gap-1">
-						<span
-							className="text-sm font-semibold text-gray-900 truncate cursor-pointer"
-							onClick={() => {
-								window.location.href = `/${account.username}`
-							}}
-						>
+						<span className="text-sm font-semibold text-gray-900 truncate">
 							{account.username}
 						</span>
 						{account.emailVerified && (

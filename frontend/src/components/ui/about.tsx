@@ -252,12 +252,16 @@ const About = ({
 							</button>
 							{!isOwnProfile && (
 								<BlockUserDialog username={username} isBlocked={isBlocked}>
-									<Settings className="w-5 h-5 text-gray-600 cursor-pointer" />
+									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="User settings">
+										<Settings className="w-5 h-5 text-gray-600" />
+									</button>
 								</BlockUserDialog>
 							)}
 							{isOwnProfile && (
 								<DeleteUserDialog>
-									<Settings className="w-5 h-5 text-gray-600 cursor-pointer" />
+									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="Account settings">
+										<Settings className="w-5 h-5 text-gray-600" />
+									</button>
 								</DeleteUserDialog>
 							)}
 						</div>
@@ -272,25 +276,25 @@ const About = ({
 								type="followers"
 								title="Followers"
 							>
-								<span
+								<button
 									className="cursor-pointer hover:text-gray-700 transition-colors"
 									title={`${followersCountState} followers`}
 								>
 									<strong>{followersCountState ?? followersCount}</strong>{" "}
 									followers
-								</span>
+								</button>
 							</UsersListDialog>
 							<UsersListDialog
 								username={username}
 								type="following"
 								title="Following"
 							>
-								<span
+								<button
 									className="cursor-pointer hover:text-gray-700 transition-colors"
 									title={`${followingCount} following`}
 								>
 									<strong>{followingCount}</strong> following
-								</span>
+								</button>
 							</UsersListDialog>
 						</div>
 

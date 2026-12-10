@@ -109,9 +109,9 @@ const PostActions = ({
 			</div>
 			{!hideLikesCount && (
 				<UsersListDialog postId={postId} type="likes" title="Likes">
-					<div className="font-bold mb-2 cursor-pointer">
+					<button className="font-bold mb-2 cursor-pointer text-left">
 						{likesCount} likes
-					</div>
+					</button>
 				</UsersListDialog>
 			)}
 			{!hideCommentInput && (

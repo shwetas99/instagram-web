@@ -74,8 +74,8 @@ const CreateStoryDialog = ({ children }: CreateStoryDialogProps) => {
 
 				<div className="p-4">
 					{!selectedImage ? (
-						<div
-							className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-gray-400 transition-colors"
+						<button
+							className="w-full border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-gray-400 transition-colors"
 							onClick={triggerFileInput}
 						>
 							<div className="flex flex-col items-center gap-4">
@@ -89,7 +89,7 @@ const CreateStoryDialog = ({ children }: CreateStoryDialogProps) => {
 									<p className="text-sm text-gray-500 mt-1">or drag and drop</p>
 								</div>
 							</div>
-						</div>
+						</button>
 					) : (
 						<div className="space-y-4">
 							{/* Preview */}
