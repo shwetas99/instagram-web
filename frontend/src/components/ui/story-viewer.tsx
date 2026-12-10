@@ -34,7 +34,7 @@ const StoryViewer = ({
 	const viewedStoriesRef = useRef<Set<string>>(new Set())
 	const currentUsername = useUserStore((state) => state.username)
 
-	const STORY_DURATION = 5000 // 5 seconds per story
+	const STORY_DURATION = 15000 // 15 seconds per story - extended for accessibility
 
 	// Get current user's stories
 	const currentUserId = userIds[currentUserIndex]
@@ -132,6 +132,12 @@ const StoryViewer = ({
 			} else if (e.key === " ") {
 				e.preventDefault()
 				handlePauseToggle()
+			} else if (e.key === "c" || e.key === "C") {
+				// Toggle controls visibility with 'c' key for keyboard users
+				setShowControls((prev) => !prev)
+				if (hideControlsTimeout.current) {
+					clearTimeout(hideControlsTimeout.current)
+				}
 			}
 		},
 		[previousStory, nextStory, onClose]
@@ -151,7 +157,7 @@ const StoryViewer = ({
 		}
 		hideControlsTimeout.current = setTimeout(() => {
 			setShowControls(false)
-		}, 3000)
+		}, 10000) // Extended to 10 seconds for accessibility
 	}
 
 	useEffect(() => {
@@ -242,22 +248,27 @@ const StoryViewer = ({
 									<div className="flex items-center gap-3">
 										<button
 											onClick={handlePauseToggle}
+											aria-label={isPaused ? "Resume story" : "Pause story"}
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
 										>
-											{isPaused ? <Play size={20} /> : <Pause size={20} />}
+											{isPaused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
 										</button>
 
 										{currentStory.author.username === currentUsername && (
-											<button className="text-white p-1 hover:bg-white/20 rounded-full transition-colors">
-												<MoreHorizontal size={20} />
+											<button 
+												aria-label="More options"
+												className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											>
+												<MoreHorizontal size={20} aria-hidden="true" />
 											</button>
 										)}
 
 										<button
 											onClick={onClose}
+											aria-label="Close story viewer"
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
 										>
-											<X size={20} />
+											<X size={20} aria-hidden="true" />
 										</button>
 									</div>
 								</div>
@@ -283,7 +294,7 @@ const StoryViewer = ({
 						{currentStory.image && (
 							<Image
 								src={currentStory.image}
-								alt="Story"
+								alt={`Story by ${currentStory.author.username}`}
 								fill
 								className="object-contain"
 								priority
@@ -310,13 +321,20 @@ const StoryViewer = ({
 									<input
 										type="text"
 										placeholder="Send message"
+										aria-label={`Reply to ${currentStory.author.username}'s story`}
 										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50"
 									/>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
-										<Heart size={20} />
+									<button 
+										aria-label="Like story"
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+									>
+										<Heart size={20} aria-hidden="true" />
 									</button>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
-										<Send size={20} />
+									<button 
+										aria-label="Send reply"
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+									>
+										<Send size={20} aria-hidden="true" />
 									</button>
 								</div>
 							</motion.div>
@@ -332,6 +350,11 @@ const StoryViewer = ({
 					<div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-xs">
 						Next →
 					</div>
+				</div>
+
+				{/* Screen reader instructions */}
+				<div className="sr-only" role="status" aria-live="polite">
+					Story viewer. Use arrow keys to navigate, spacebar to pause, C to toggle controls, Escape to close.
 				</div>
 			</motion.div>
 		</AnimatePresence>
