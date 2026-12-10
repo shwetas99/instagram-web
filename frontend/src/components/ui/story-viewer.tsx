@@ -243,12 +243,16 @@ const StoryViewer = ({
 										<button
 											onClick={handlePauseToggle}
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											aria-label={isPaused ? "Play" : "Pause"}
 										>
 											{isPaused ? <Play size={20} /> : <Pause size={20} />}
 										</button>
 
 										{currentStory.author.username === currentUsername && (
-											<button className="text-white p-1 hover:bg-white/20 rounded-full transition-colors">
+											<button
+												className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+												aria-label="More options"
+											>
 												<MoreHorizontal size={20} />
 											</button>
 										)}
@@ -256,6 +260,7 @@ const StoryViewer = ({
 										<button
 											onClick={onClose}
 											className="text-white p-1 hover:bg-white/20 rounded-full transition-colors"
+											aria-label="Close"
 										>
 											<X size={20} />
 										</button>
@@ -312,10 +317,16 @@ const StoryViewer = ({
 										placeholder="Send message"
 										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50"
 									/>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+										aria-label="Like"
+									>
 										<Heart size={20} />
 									</button>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+										aria-label="Send"
+									>
 										<Send size={20} />
 									</button>
 								</div>

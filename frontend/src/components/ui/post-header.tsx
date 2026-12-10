@@ -77,7 +77,9 @@ const PostHeader = ({ username, userAvatar }: PostHeaderProps) => {
 			</div>
 			<Dialog open={moreOpen} onOpenChange={setMoreOpen}>
 				<DialogTrigger asChild>
-					<Ellipsis className="w-5 h-5 text-gray-600 cursor-pointer" />
+					<button aria-label="More options" className="p-0 border-0 bg-transparent">
+						<Ellipsis className="w-5 h-5 text-gray-600 cursor-pointer" />
+					</button>
 				</DialogTrigger>
 				<DialogContent className="rounded-lg shadow-lg p-0 overflow-hidden bg-white [&>button]:hidden">
 					<DialogTitle className="sr-only">More Options</DialogTitle>

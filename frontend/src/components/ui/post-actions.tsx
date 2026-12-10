@@ -53,6 +53,7 @@ const PostActions = ({
 					<button
 						onClick={likePost}
 						className="p-2 -ml-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+						aria-label={isLiked ? "Unlike" : "Like"}
 					>
 						<motion.div
 							animate={animate ? { scale: [1, 1.3, 1] } : {}}
@@ -75,7 +76,10 @@ const PostActions = ({
 							toggleBookmark={handleBookmark}
 							toggleLike={likePost}
 						>
-							<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
+							<button
+								className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+								aria-label="Comment"
+							>
 								<MessageCircle
 									className="w-6 h-6 text-gray-700 hover:text-gray-900 scale-x-[-1]"
 									onClick={() => commentInputRef.current?.focus()}
@@ -83,7 +87,10 @@ const PostActions = ({
 							</button>
 						</CommentsDialog>
 					) : (
-						<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
+						<button
+							className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+							aria-label="Comment"
+						>
 							<MessageCircle
 								className="w-6 h-6 text-gray-700 hover:text-gray-900 scale-x-[-1]"
 								onClick={() => commentInputRef.current?.focus()}
@@ -91,13 +98,17 @@ const PostActions = ({
 						</button>
 					)}
 
-					<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
+					<button
+						className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+						aria-label="Share"
+					>
 						<Send className="w-6 h-6 text-gray-700 hover:text-gray-900" />
 					</button>
 				</div>
 				<button
 					onClick={handleBookmark}
 					className="p-2 -mr-2 hover:bg-gray-50 rounded-full transition-colors flex gap-2"
+					aria-label={isBookmarked ? "Remove bookmark" : "Bookmark"}
 				>
 					<Bookmark
 						className={`w-6 h-6 transition-colors cursor-pointer ${
