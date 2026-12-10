@@ -50,14 +50,14 @@ const UserProfile = ({
 			/>
 			<div className="flex flex-col">
 				<div className="flex gap-1 items-center">
-					<span
-						className={`font-bold cursor-pointer`}
+					<button
+						className="font-bold cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
 						onClick={() => {
 							window.location.href = `/${username}`
 						}}
 					>
 						{username}
-					</span>
+					</button>
 					{showVerified && emailVerified && (
 						<CheckCircle className="size-3 text-blue-500" />
 					)}

@@ -219,7 +219,7 @@ const About = ({
 										<button
 											title="Verify your email to get the verified badge"
 											onClick={handleVerify}
-											className="ml-2 cursor-pointer text-xs px-4 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition-colors font-semibold"
+											className="ml-2 cursor-pointer text-xs px-4 py-1 border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition-colors font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
 										>
 											Verify
 										</button>
@@ -228,7 +228,7 @@ const About = ({
 							</h1>
 
 							<button
-								className={`px-4 py-1 text-sm cursor-pointer font-semibold border border-gray-300 rounded hover:bg-blue-100 transition-colors ${
+								className={`px-4 py-1 text-sm cursor-pointer font-semibold border border-gray-300 rounded hover:bg-blue-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
 									isOwnProfile ? "cursor-default hover:bg-white" : ""
 								} ${isFollowLoading ? "opacity-50 cursor-wait" : ""}`}
 								onClick={isOwnProfile ? undefined : toggleFollow}
@@ -252,14 +252,14 @@ const About = ({
 							</button>
 							{!isOwnProfile && (
 								<BlockUserDialog username={username} isBlocked={isBlocked}>
-									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="User settings">
+									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900" aria-label="User settings">
 										<Settings className="w-5 h-5 text-gray-600" />
 									</button>
 								</BlockUserDialog>
 							)}
 							{isOwnProfile && (
 								<DeleteUserDialog>
-									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="Account settings">
+									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900" aria-label="Account settings">
 										<Settings className="w-5 h-5 text-gray-600" />
 									</button>
 								</DeleteUserDialog>
@@ -277,7 +277,7 @@ const About = ({
 								title="Followers"
 							>
 								<button
-									className="cursor-pointer hover:text-gray-700 transition-colors"
+									className="cursor-pointer hover:text-gray-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
 									title={`${followersCountState} followers`}
 								>
 									<strong>{followersCountState ?? followersCount}</strong>{" "}
@@ -290,7 +290,7 @@ const About = ({
 								title="Following"
 							>
 								<button
-									className="cursor-pointer hover:text-gray-700 transition-colors"
+									className="cursor-pointer hover:text-gray-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
 									title={`${followingCount} following`}
 								>
 									<strong>{followingCount}</strong> following
@@ -313,7 +313,7 @@ const About = ({
 					<div className="flex justify-center">
 						<button
 							onClick={() => setActiveTab("posts")}
-							className={`flex cursor-pointer items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wide uppercase ${
+							className={`flex cursor-pointer items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wide uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
 								activeTab === "posts"
 									? "text-gray-900 border-t-2 border-gray-900"
 									: "text-gray-500"
@@ -325,7 +325,7 @@ const About = ({
 						{isOwnProfile && (
 							<button
 								onClick={() => setActiveTab("saved")}
-								className={`flex cursor-pointer items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wide uppercase ${
+								className={`flex cursor-pointer items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wide uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
 									activeTab === "saved"
 										? "text-gray-900 border-t-2 border-gray-900"
 										: "text-gray-500"
