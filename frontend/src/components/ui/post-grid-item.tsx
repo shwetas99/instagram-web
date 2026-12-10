@@ -26,10 +26,17 @@ const PostGridItem = ({ post }: { post: Post }) => {
 			toggleLike={toggleLike}
 			toggleBookmark={toggleBookmark}
 		>
-			<div className="aspect-square relative cursor-pointer group">
+			<button
+				className="aspect-square relative cursor-pointer group w-full text-left p-0 border-0 bg-transparent"
+				aria-label={`View post by ${post.author.username}${
+					post.caption ? `: ${post.caption}` : ""
+				}. ${post.likes ? post.likes.length : 0} likes, ${
+					post.commentsCount ? post.commentsCount : 0
+				} comments`}
+			>
 				<Image
 					src={post.image}
-					alt="Explore post"
+					alt=""
 					fill
 					sizes="(max-width: 768px) 33vw, (max-width: 1200px) 25vw, 20vw"
 					className="object-cover rounded-md"
@@ -50,7 +57,7 @@ const PostGridItem = ({ post }: { post: Post }) => {
 						</div>
 					</div>
 				</div>
-			</div>
+			</button>
 		</CommentsDialog>
 	)
 }
