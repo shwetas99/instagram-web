@@ -15,6 +15,19 @@ const SearchComponent = () => {
 
 	return (
 		<div className="flex-1 flex flex-col max-w-lg mx-auto p-4">
+			{/* Live region for search status announcements */}
+			<div
+				role="status"
+				aria-live="polite"
+				aria-atomic="true"
+				className="sr-only"
+			>
+				{isLoading && searchQuery && "Searching..."}
+				{!isLoading &&
+					searchQuery &&
+					`Found ${searchResults.users.length} people and ${searchResults.posts.length} posts`}
+			</div>
+
 			<div className="relative mb-6">
 				<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
 				<input
