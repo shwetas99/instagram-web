@@ -8,6 +8,7 @@ export type Story = {
 		image?: string
 	}
 	viewers: string[]
+	likes: string[]
 	expiresAt: string
 	createdAt: string
 	updatedAt: string

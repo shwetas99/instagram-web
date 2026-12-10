@@ -6,6 +6,8 @@ import {
 	deleteStory,
 	addStoryViewer,
 	getUserStories,
+	toggleStoryLike,
+	sendStoryReply,
 } from "../controllers/story.controller.js"
 import { is_authenticated } from "../middlewares/is_authenticated.js"
 import multer from "multer"
@@ -20,6 +22,8 @@ router.get("/:id", getStoryById)
 
 router.post("/", upload.single("image"), createStory)
 router.post("/:id/view", addStoryViewer)
+router.post("/:id/like", toggleStoryLike)
+router.post("/:id/reply", sendStoryReply)
 
 router.delete("/:id", deleteStory)
 
