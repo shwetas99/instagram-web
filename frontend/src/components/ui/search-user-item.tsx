@@ -30,20 +30,20 @@ const SearchUserItem = ({ user }: SearchUserItemProps) => {
 					objectFit: "cover",
 				}}
 			/>
-			<div className="flex-1 min-w-0 cursor-pointer">
-				<div className="flex items-center gap-1">
-					<p
-						className="font-semibold text-sm truncate"
-						onClick={() => {
-							router.push(`/${user.username}`)
-						}}
-					>
+			<div className="flex-1 min-w-0">
+				<button 
+					className="flex items-center gap-1 text-left"
+					onClick={() => {
+						router.push(`/${user.username}`)
+					}}
+				>
+					<p className="font-semibold text-sm truncate">
 						{user.username}
 					</p>
 					{user.emailVerified && (
 						<CheckCircle className="w-3 h-3 text-blue-500 flex-shrink-0" />
 					)}
-				</div>
+				</button>
 				<p className="text-xs text-gray-500 truncate">
 					{user.bio || `${user.followersCount} followers`}
 				</p>

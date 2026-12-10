@@ -78,12 +78,12 @@ const CreatePostDialog = () => {
 	return (
 		<Dialog open={isOpen} onOpenChange={setIsOpen}>
 			<DialogTrigger asChild>
-				<div className="flex gap-4 p-3 w-full cursor-pointer rounded-md items-center transition-colors duration-200 hover:bg-gray-200">
+				<button className="flex gap-4 p-3 w-full cursor-pointer rounded-md items-center transition-colors duration-200 hover:bg-gray-200 text-left">
 					<span className="w-6 h-6 flex items-center justify-center">
 						<PlusSquare />
 					</span>
 					<span className="text-base">Create</span>
-				</div>
+				</button>
 			</DialogTrigger>
 			<DialogContent className="max-w-md">
 				<DialogHeader>

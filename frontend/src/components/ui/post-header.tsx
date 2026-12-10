@@ -55,7 +55,12 @@ const PostHeader = ({ username, userAvatar }: PostHeaderProps) => {
 	}
 	return (
 		<div className="flex items-center justify-between w-full">
-			<div className="flex items-center gap-3 cursor-pointer hover:opacity-75 transition-opacity">
+			<button 
+				className="flex items-center gap-3 cursor-pointer hover:opacity-75 transition-opacity"
+				onClick={() => {
+					window.location.href = `/${username}`
+				}}
+			>
 				<div className="relative w-8 h-8">
 					<Image
 						src={userAvatar || "/default-avatar.svg"}
@@ -65,33 +70,30 @@ const PostHeader = ({ username, userAvatar }: PostHeaderProps) => {
 					/>
 				</div>
 				<div className="flex flex-col">
-					<span
-						className="text-sm font-semibold text-gray-900"
-						onClick={() => {
-							window.location.href = `/${username}`
-						}}
-					>
+					<span className="text-sm font-semibold text-gray-900">
 						{username}
 					</span>
 				</div>
-			</div>
+			</button>
 			<Dialog open={moreOpen} onOpenChange={setMoreOpen}>
 				<DialogTrigger asChild>
-					<Ellipsis className="w-5 h-5 text-gray-600 cursor-pointer" />
+					<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="More options">
+						<Ellipsis className="w-5 h-5 text-gray-600" />
+					</button>
 				</DialogTrigger>
 				<DialogContent className="rounded-lg shadow-lg p-0 overflow-hidden bg-white [&>button]:hidden">
 					<DialogTitle className="sr-only">More Options</DialogTitle>
 					<div className="flex flex-col divide-y divide-gray-200">
-						<p
+						<button
 							className="px-4 py-3 hover:bg-gray-100 cursor-pointer transition-colors text-center"
 							onClick={unfollowPostAuthor}
 						>
 							{isFollowing ? "Unfollow" : "Follow"}
-						</p>
-						<DialogClose>
-							<p className="px-4 py-3 text-red-500 hover:bg-red-50 cursor-pointer transition-colors font-semibold">
+						</button>
+						<DialogClose asChild>
+							<button className="px-4 py-3 text-red-500 hover:bg-red-50 cursor-pointer transition-colors font-semibold">
 								Cancel
-							</p>
+							</button>
 						</DialogClose>
 					</div>
 				</DialogContent>

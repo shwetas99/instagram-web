@@ -167,27 +167,29 @@ const CommentsDialog = ({
 							/>
 							<Dialog open={moreOpen} onOpenChange={setMoreOpen}>
 								<DialogTrigger asChild>
-									<MoreHorizontal className="w-6 mr-10 h-6 text-gray-600 cursor-pointer hover:text-gray-800 transition-colors" />
+									<button className="p-1 hover:bg-gray-100 rounded-full transition-colors" aria-label="More options">
+										<MoreHorizontal className="w-6 mr-10 h-6 text-gray-600 hover:text-gray-800 transition-colors" />
+									</button>
 								</DialogTrigger>
 								<DialogContent className="rounded-lg shadow-lg p-0 overflow-hidden bg-white [&>button]:hidden">
 									<DialogTitle className="sr-only">More Options</DialogTitle>
 									<div className="flex flex-col divide-y divide-gray-200">
-										<p
+										<button
 											className="px-4 py-3 hover:bg-gray-100 cursor-pointer transition-colors text-center"
 											onClick={unfollowPostAuthor}
 										>
 											{isFollowing ? "Unfollow" : "Follow"}
-										</p>
-										<p
+										</button>
+										<button
 											className="px-4 py-3 hover:bg-gray-100 cursor-pointer transition-colors text-center"
 											onClick={deletePost}
 										>
 											Delete
-										</p>
-										<DialogClose>
-											<p className="px-4 py-3 text-red-500 hover:bg-red-50 cursor-pointer transition-colors font-semibold">
+										</button>
+										<DialogClose asChild>
+											<button className="px-4 py-3 text-red-500 hover:bg-red-50 cursor-pointer transition-colors font-semibold">
 												Cancel
-											</p>
+											</button>
 										</DialogClose>
 									</div>
 								</DialogContent>

@@ -103,15 +103,20 @@ const Post = ({ postData }: { postData: Post }) => {
 				{/* Post Info */}
 				<div>
 					<UsersListDialog postId={postData._id} type="likes" title="Likes">
-						<div className="text-sm font-semibold text-gray-900 cursor-pointer hover:text-gray-700 transition-colors">
+						<button className="text-sm font-semibold text-gray-900 cursor-pointer hover:text-gray-700 transition-colors">
 							{likesCount} likes
-						</div>
+						</button>
 					</UsersListDialog>
 
 					<div className="mt-2">
-						<span className="text-sm font-semibold text-gray-900 mr-2 cursor-pointer hover:text-blue-600 transition-colors">
+						<button 
+							className="text-sm font-semibold text-gray-900 mr-2 cursor-pointer hover:text-blue-600 transition-colors"
+							onClick={() => {
+								window.location.href = `/${postData.author.username}`
+							}}
+						>
 							{postData.author.username}
-						</span>
+						</button>
 						<span className="text-sm text-gray-700">{postData.caption}</span>
 					</div>
 
