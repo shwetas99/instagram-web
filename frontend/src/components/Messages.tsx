@@ -194,9 +194,9 @@ const MessagesComponent = () => {
 				</h1>
 				{conversations.existingChats &&
 					conversations.existingChats.map((chat) => (
-						<div
+						<button
 							key={chat._id}
-							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100
+							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100 w-full text-left
 		${selectedChat?._id === chat._id ? "bg-gray-100" : ""}
 		${chat.unreadCount > 0 && selectedChat?._id !== chat._id ? "bg-blue-50" : ""}`}
 							onClick={() => setSelectedChat(chat)}
@@ -246,13 +246,13 @@ const MessagesComponent = () => {
 									)}
 								</div>
 							</div>
-						</div>
+						</button>
 					))}
 				{conversations.availableUsersForNewChat &&
 					conversations.availableUsersForNewChat.map((user) => (
-						<div
+						<button
 							key={user._id}
-							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100
+							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100 w-full text-left
 								${selectedChat?.members[0]._id === user._id ? "bg-gray-100" : ""}`}
 							onClick={() =>
 								setSelectedChat({
@@ -302,7 +302,7 @@ const MessagesComponent = () => {
 									Start a conversation
 								</div>
 							</div>
-						</div>
+						</button>
 					))}
 			</div>
 			<div className="flex-1">
@@ -322,8 +322,8 @@ const MessagesComponent = () => {
 									}}
 								/>
 								<div className="flex flex-col text-lg font-semibold">
-									<div
-										className="flex gap-1 items-center cursor-pointer hover:underline"
+									<button
+										className="flex gap-1 items-center cursor-pointer hover:underline text-left"
 										onClick={() => {
 											window.location.href = `/${selectedChat.members[0].username}`
 										}}
@@ -332,7 +332,7 @@ const MessagesComponent = () => {
 										{selectedChat.members[0].emailVerified && (
 											<CheckCircle className="text-blue-500" size={12} />
 										)}
-									</div>
+									</button>
 									<div className="font-normal text-gray-500 text-sm">
 										{onlineUsers.includes(selectedChat.members[0]._id)
 											? "Active now"

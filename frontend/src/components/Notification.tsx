@@ -136,11 +136,17 @@ const NotificationsComponent = () => {
 				<div className="divide-y divide-gray-200">
 					{filteredNotifications && filteredNotifications.length > 0 ? (
 						filteredNotifications.map((notification: any) => (
-							<div
+							<button
 								key={notification._id}
-								className={`flex items-center gap-3 p-4 cursor-pointer hover:bg-gray-50 ${
+								className={`flex items-center gap-3 p-4 cursor-pointer hover:bg-gray-50 w-full text-left ${
 									!notification.isRead ? "bg-blue-50" : ""
 								}`}
+								onClick={() => {
+									if (notification.post?.image) {
+										// Navigate to post if it exists
+										window.location.href = `/`
+									}
+								}}
 							>
 								{/* User Avatar + Icon */}
 								<div className="relative">
@@ -163,14 +169,15 @@ const NotificationsComponent = () => {
 								{/* Text */}
 								<div className="flex-1 min-w-0">
 									<p className="text-sm">
-										<span
-											className="font-semibold"
-											onClick={() => {
+										<button
+											className="font-semibold hover:underline cursor-pointer bg-transparent border-0 p-0"
+											onClick={(e) => {
+												e.stopPropagation()
 												window.location.href = `/${notification.from.username}`
 											}}
 										>
 											{notification.from.username}
-										</span>{" "}
+										</button>{" "}
 										{notification.type === "like" && "liked your photo"}
 										{notification.type === "comment" &&
 											`commented: "${notification.comment ?? ""}"`}
@@ -210,7 +217,7 @@ const NotificationsComponent = () => {
 								{!notification.isRead && (
 									<div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"></div>
 								)}
-							</div>
+							</button>
 						))
 					) : (
 						<div className="text-center py-12">
