@@ -367,7 +367,11 @@ const MessagesComponent = () => {
 
 						{typing && <TypingIndicator />}
 						<div className="h-20 border-t p-4 flex items-center gap-4">
+							<label htmlFor="message-input" className="sr-only">
+								Message
+							</label>
 							<Input
+								id="message-input"
 								placeholder="Type your message here..."
 								className="h-12"
 								value={newMessage}
@@ -385,7 +389,14 @@ const MessagesComponent = () => {
 								}}
 							/>
 							<motion.div whileTap={{ scale: 0.8 }}>
-								<SendIcon className="cursor-pointer" onClick={sendMessage} />
+								<button
+									type="button"
+									aria-label="Send message"
+									className="cursor-pointer bg-transparent border-0 p-0 inline-flex items-center justify-center"
+									onClick={sendMessage}
+								>
+									<SendIcon />
+								</button>
 							</motion.div>
 						</div>
 					</div>
