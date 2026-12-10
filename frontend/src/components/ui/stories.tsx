@@ -96,9 +96,10 @@ const Stories = () => {
 					{canScrollLeft && (
 						<button
 							onClick={scrollLeft}
+							aria-label="Scroll to previous stories"
 							className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1 shadow-md hover:shadow-lg transition-shadow"
 						>
-							<ChevronLeft size={20} />
+							<ChevronLeft size={20} aria-hidden="true" />
 						</button>
 					)}
 
@@ -106,9 +107,10 @@ const Stories = () => {
 					{canScrollRight && (
 						<button
 							onClick={scrollRight}
+							aria-label="Scroll to next stories"
 							className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1 shadow-md hover:shadow-lg transition-shadow"
 						>
-							<ChevronRight size={20} />
+							<ChevronRight size={20} aria-hidden="true" />
 						</button>
 					)}
 
@@ -142,10 +144,11 @@ const Stories = () => {
 
 						{/* Other stories */}
 						{visibleStories.map((storyGroup) => (
-							<div
+							<button
 								key={storyGroup.userId}
-								className="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer"
+								className="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer bg-transparent border-0 p-0"
 								onClick={() => handleStoryClick(storyGroup.userId)}
+								aria-label={`View ${storyGroup.user.username}'s story${storyGroup.hasViewed ? ' (viewed)' : ''}`}
 							>
 								<div
 									className={`p-0.5 rounded-full ${
@@ -157,7 +160,7 @@ const Stories = () => {
 									<div className="bg-white p-0.5 rounded-full">
 										<Image
 											src={storyGroup.user.image || "/default-avatar.svg"}
-											alt={storyGroup.user.username}
+											alt=""
 											width={56}
 											height={56}
 											style={{
@@ -168,10 +171,10 @@ const Stories = () => {
 										/>
 									</div>
 								</div>
-								<span className="text-xs text-gray-600 max-w-[60px] truncate">
+								<span className="text-xs text-gray-600 max-w-[60px] truncate" aria-hidden="true">
 									{storyGroup.user.username}
 								</span>
-							</div>
+							</button>
 						))}
 					</div>
 				</div>
