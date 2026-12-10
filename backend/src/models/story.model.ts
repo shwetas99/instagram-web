@@ -6,6 +6,7 @@ const story_schema = new Schema(
 		image_public_id: { type: String, required: true },
 		author: { type: Schema.Types.ObjectId, ref: "User", required: true },
 		viewers: [{ type: Schema.Types.ObjectId, ref: "User" }],
+		likes: [{ type: Schema.Types.ObjectId, ref: "User" }],
 		expiresAt: {
 			type: Date,
 			default: () => new Date(Date.now() + 24 * 60 * 60 * 1000),

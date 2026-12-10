@@ -6,6 +6,8 @@ import { X, Pause, Play, MoreHorizontal, Heart, Send } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { type Story } from "@/types/story"
 import { useUserStore } from "@/store/store"
+import axios_instance from "@/config/axios"
+import toast from "react-hot-toast"
 
 interface StoryViewerProps {
 	stories: { [userId: string]: Story[] }
@@ -30,15 +32,20 @@ const StoryViewer = ({
 	const [isPaused, setIsPaused] = useState(false)
 	const [progress, setProgress] = useState(0)
 	const [showControls, setShowControls] = useState(true)
+	const [replyMessage, setReplyMessage] = useState("")
+	const [isLiked, setIsLiked] = useState(false)
+	const [isSendingReply, setIsSendingReply] = useState(false)
+	const [isTogglingLike, setIsTogglingLike] = useState(false)
 	const progressIntervalRef = useRef<NodeJS.Timeout | null>(null)
 	const viewedStoriesRef = useRef<Set<string>>(new Set())
 	const currentUsername = useUserStore((state) => state.username)
+	const currentUserId = useUserStore((state) => state._id)
 
 	const STORY_DURATION = 5000 // 5 seconds per story
 
 	// Get current user's stories
-	const currentUserId = userIds[currentUserIndex]
-	const currentUserStories = stories[currentUserId] || []
+	const currentUserIdKey = userIds[currentUserIndex]
+	const currentUserStories = stories[currentUserIdKey] || []
 	const currentStory = currentUserStories[currentStoryIndex]
 
 	const nextStory = useCallback(() => {
@@ -115,10 +122,77 @@ const StoryViewer = ({
 			viewedStoriesRef.current.add(currentStory._id)
 			onStoryView(currentStory._id)
 		}
-	}, [currentStory, onStoryView])
+
+		// Update like status when story changes
+		if (currentStory && currentUserId) {
+			setIsLiked(currentStory.likes?.includes(currentUserId) || false)
+		}
+
+		// Reset reply message when story changes
+		setReplyMessage("")
+	}, [currentStory, onStoryView, currentUserId])
 
 	const handlePauseToggle = () => {
 		setIsPaused(!isPaused)
+	}
+
+	const handleLikeToggle = async () => {
+		if (!currentStory || isTogglingLike) return
+
+		setIsTogglingLike(true)
+		try {
+			const response = await axios_instance.post(
+				`/story/${currentStory._id}/like`
+			)
+
+			if (response.data.success) {
+				setIsLiked(response.data.isLiked)
+				// Update the story in the stories object
+				if (currentStory.likes) {
+					if (response.data.isLiked) {
+						currentStory.likes.push(currentUserId!)
+					} else {
+						const index = currentStory.likes.indexOf(currentUserId!)
+						if (index > -1) {
+							currentStory.likes.splice(index, 1)
+						}
+					}
+				}
+			} else {
+				toast.error(response.data.message || "Failed to like story")
+			}
+		} catch (error) {
+			console.error("Error toggling like:", error)
+			toast.error("Failed to like story")
+		} finally {
+			setIsTogglingLike(false)
+		}
+	}
+
+	const handleSendReply = async () => {
+		if (!currentStory || !replyMessage.trim() || isSendingReply) return
+
+		setIsSendingReply(true)
+		try {
+			const response = await axios_instance.post(
+				`/story/${currentStory._id}/reply`,
+				{
+					message: replyMessage.trim(),
+				}
+			)
+
+			if (response.data.success) {
+				toast.success("Reply sent!")
+				setReplyMessage("")
+			} else {
+				toast.error(response.data.message || "Failed to send reply")
+			}
+		} catch (error) {
+			console.error("Error sending reply:", error)
+			toast.error("Failed to send reply")
+		} finally {
+			setIsSendingReply(false)
+		}
 	}
 
 	const handleKeyDown = useCallback(
@@ -310,12 +384,36 @@ const StoryViewer = ({
 									<input
 										type="text"
 										placeholder="Send message"
-										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50"
+										value={replyMessage}
+										onChange={(e) => setReplyMessage(e.target.value)}
+										onKeyDown={(e) => {
+											if (e.key === "Enter" && !e.shiftKey) {
+												e.preventDefault()
+												handleSendReply()
+											}
+										}}
+										disabled={isSendingReply}
+										className="flex-1 bg-transparent border border-white/30 rounded-full px-4 py-2 text-white placeholder-white/70 text-sm focus:outline-none focus:border-white/50 disabled:opacity-50"
+										aria-label="Reply to story"
 									/>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
-										<Heart size={20} />
+									<button
+										onClick={handleLikeToggle}
+										disabled={isTogglingLike}
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors disabled:opacity-50"
+										aria-label={isLiked ? "Unlike story" : "Like story"}
+										aria-pressed={isLiked}
+									>
+										<Heart
+											size={20}
+											fill={isLiked ? "currentColor" : "none"}
+										/>
 									</button>
-									<button className="text-white p-2 hover:bg-white/20 rounded-full transition-colors">
+									<button
+										onClick={handleSendReply}
+										disabled={isSendingReply || !replyMessage.trim()}
+										className="text-white p-2 hover:bg-white/20 rounded-full transition-colors disabled:opacity-50"
+										aria-label="Send reply"
+									>
 										<Send size={20} />
 									</button>
 								</div>
