@@ -53,6 +53,7 @@ const PostActions = ({
 					<button
 						onClick={likePost}
 						className="p-2 -ml-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+						aria-label={isLiked ? "Unlike post" : "Like post"}
 					>
 						<motion.div
 							animate={animate ? { scale: [1, 1.3, 1] } : {}}
@@ -62,6 +63,7 @@ const PostActions = ({
 								className={`w-6 h-6 transition-colors ${
 									isLiked ? "text-red-500 fill-red-500" : "text-gray-700"
 								}`}
+								aria-hidden="true"
 							/>
 						</motion.div>
 					</button>
@@ -75,36 +77,49 @@ const PostActions = ({
 							toggleBookmark={handleBookmark}
 							toggleLike={likePost}
 						>
-							<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
+							<button 
+								className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+								aria-label="Comment on post"
+							>
 								<MessageCircle
 									className="w-6 h-6 text-gray-700 hover:text-gray-900 scale-x-[-1]"
 									onClick={() => commentInputRef.current?.focus()}
+									aria-hidden="true"
 								/>
 							</button>
 						</CommentsDialog>
 					) : (
-						<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
+						<button 
+							className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+							aria-label="Comment on post"
+						>
 							<MessageCircle
 								className="w-6 h-6 text-gray-700 hover:text-gray-900 scale-x-[-1]"
 								onClick={() => commentInputRef.current?.focus()}
+								aria-hidden="true"
 							/>
 						</button>
 					)}
 
-					<button className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer">
-						<Send className="w-6 h-6 text-gray-700 hover:text-gray-900" />
+					<button 
+						className="p-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+						aria-label="Send post"
+					>
+						<Send className="w-6 h-6 text-gray-700 hover:text-gray-900" aria-hidden="true" />
 					</button>
 				</div>
 				<button
 					onClick={handleBookmark}
 					className="p-2 -mr-2 hover:bg-gray-50 rounded-full transition-colors flex gap-2"
+					aria-label={isBookmarked ? `Unsave post (${bookmarksCount} saves)` : `Save post (${bookmarksCount} saves)`}
 				>
 					<Bookmark
 						className={`w-6 h-6 transition-colors cursor-pointer ${
 							isBookmarked ? "fill-gray-700" : "fill-white"
 						}`}
+						aria-hidden="true"
 					/>
-					{bookmarksCount}
+					<span aria-hidden="true">{bookmarksCount}</span>
 				</button>
 			</div>
 			{!hideLikesCount && (

@@ -2,7 +2,10 @@ import { Plus } from "lucide-react"
 
 const PostSkeleton = () => {
 	return (
-		<article className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm max-w-lg mx-auto animate-pulse">
+		<article 
+			className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm max-w-lg mx-auto animate-pulse"
+			aria-label="Loading post"
+		>
 			{/* Header Skeleton */}
 			<div className="p-4">
 				<div className="flex items-center justify-between">

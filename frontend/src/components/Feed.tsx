@@ -62,6 +62,11 @@ const Feed = () => {
 
 	return (
 		<div className="flex-1 h-screen overflow-y-auto bg-gray-50">
+			{/* Screen reader announcements for loading states */}
+			<div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+				{isLoadingPosts && "Loading posts"}
+			</div>
+			
 			<main className="feed-container mx-auto px-4 sm:px-6 lg:px-8 py-6">
 				<div className="max-w-lg mx-auto lg:max-w-2xl xl:max-w-4xl">
 					{/* Stories - now with real API integration */}
