@@ -194,12 +194,14 @@ const MessagesComponent = () => {
 				</h1>
 				{conversations.existingChats &&
 					conversations.existingChats.map((chat) => (
-						<div
+						<button
 							key={chat._id}
-							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100
+							type="button"
+							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100 w-full text-left
 		${selectedChat?._id === chat._id ? "bg-gray-100" : ""}
 		${chat.unreadCount > 0 && selectedChat?._id !== chat._id ? "bg-blue-50" : ""}`}
 							onClick={() => setSelectedChat(chat)}
+							aria-label={`Chat with ${chat.members[0].username}${chat.unreadCount > 0 ? `, ${chat.unreadCount} unread message${chat.unreadCount > 1 ? 's' : ''}` : ''}`}
 						>
 							<div className="flex mr-3 relative">
 								<Image
@@ -214,7 +216,10 @@ const MessagesComponent = () => {
 									}}
 								/>
 								{onlineUsers.includes(chat.members[0]._id) && (
-									<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+									<>
+										<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+										<span className="sr-only">Online</span>
+									</>
 								)}
 							</div>
 							<div className="flex flex-col w-full">
@@ -246,13 +251,14 @@ const MessagesComponent = () => {
 									)}
 								</div>
 							</div>
-						</div>
+						</button>
 					))}
 				{conversations.availableUsersForNewChat &&
 					conversations.availableUsersForNewChat.map((user) => (
-						<div
+						<button
 							key={user._id}
-							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100
+							type="button"
+							className={`flex items-center p-4 border-b cursor-pointer hover:bg-gray-100 w-full text-left
 								${selectedChat?.members[0]._id === user._id ? "bg-gray-100" : ""}`}
 							onClick={() =>
 								setSelectedChat({
@@ -274,6 +280,7 @@ const MessagesComponent = () => {
 									unreadCount: 0,
 								})
 							}
+							aria-label={`Start a conversation with ${user.username}`}
 						>
 							<div className="flex mr-3 relative">
 								<Image
@@ -288,7 +295,10 @@ const MessagesComponent = () => {
 									}}
 								/>
 								{onlineUsers.includes(user._id) && (
-									<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+									<>
+										<span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+										<span className="sr-only">Online</span>
+									</>
 								)}
 							</div>
 							<div className="flex flex-col">
@@ -302,7 +312,7 @@ const MessagesComponent = () => {
 									Start a conversation
 								</div>
 							</div>
-						</div>
+						</button>
 					))}
 			</div>
 			<div className="flex-1">
@@ -391,7 +401,7 @@ const MessagesComponent = () => {
 							<motion.div whileTap={{ scale: 0.8 }}>
 								<button
 									type="button"
-									aria-label="Send message"
+									aria-label={`Send message to ${selectedChat.members[0].username}`}
 									className="cursor-pointer bg-transparent border-0 p-0 inline-flex items-center justify-center"
 									onClick={sendMessage}
 								>
